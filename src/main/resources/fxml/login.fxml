@@ -18,7 +18,7 @@
       <Button fx:id="btnVaciar" layoutX="424.0" layoutY="122.0" mnemonicParsing="false" onAction="#vaciarLista" prefHeight="26.0" prefWidth="130.0" text="Vaciar Lista" />
       <ImageView fx:id="imagen" fitHeight="144.0" fitWidth="153.0" layoutX="411.0" layoutY="174.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../Downloads/listaCompra.png" />
+            <Image url="@../imagenes/listaCompra.png"/>
          </image>
       </ImageView>
    </children>
