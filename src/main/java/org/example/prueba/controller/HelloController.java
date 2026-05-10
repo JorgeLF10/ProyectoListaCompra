@@ -18,12 +18,12 @@ public class HelloController {
     @FXML
     private ImageView imagen;
 
-    // Lista en memoria para gestionar los productos
+    // para gestionar los productos en memoria.
     private ObservableList<String> items = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
-        // Vincula la lista de memoria con el ListView visual
+        // Vincula los datos con la ListView
         listaProductos.setItems(items);
         actualizarContador();
 
@@ -40,13 +40,13 @@ public class HelloController {
     void añadirProducto() {
         String nombre = tfProducto.getText().trim();
 
-        // Validación para evitar vacíos o repetidos [cite: 32]
+        // Validación para evitar vacíos o repetidos
         if (nombre.isEmpty()) {
             mostrarAlerta("Error", "El campo está vacío.");
         } else if (items.contains(nombre)) {
             mostrarAlerta("Error", "El producto ya está en la lista.");
         } else {
-            items.add(nombre); // Funcionalidad obligatoria [cite: 25]
+            items.add(nombre); // Funcionalidad obligatoria
             tfProducto.clear();
             actualizarContador();
         }
@@ -56,7 +56,7 @@ public class HelloController {
     void eliminarProducto() {
         String seleccionado = listaProductos.getSelectionModel().getSelectedItem();
         if (seleccionado != null) {
-            items.remove(seleccionado); // Funcionalidad obligatoria [cite: 27]
+            items.remove(seleccionado); // Funcion eliminar
             actualizarContador();
         } else {
             mostrarAlerta("Aviso", "Selecciona un producto para borrar.");
@@ -65,12 +65,12 @@ public class HelloController {
 
     @FXML
     void vaciarLista() {
-        items.clear(); // Funcionalidad opcional [cite: 30]
+        items.clear(); // Funcion limpiar lista
         actualizarContador();
     }
 
     private void actualizarContador() {
-        // Mostrar número total de productos [cite: 31]
+        // Mostrar número total de productos
         lblTotal.setText("Productos totales: " + items.size());
     }
 
